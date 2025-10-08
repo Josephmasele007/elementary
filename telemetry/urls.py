@@ -10,6 +10,7 @@ from .views import (
     DeviceHealthView,
     DeviceLocationHistoryView,
 )
+from . import views
 
 
 
@@ -30,5 +31,10 @@ urlpatterns = [
     path('devices/<int:pk>/analytics/', DeviceAnalyticsView.as_view(), name='device-analytics'),
     path('devices/<int:pk>/health/', DeviceHealthView.as_view(), name='device-health'),
     path('devices/<int:pk>/location-history/', DeviceLocationHistoryView.as_view(), name='device-location-history'),
+    
+    path("wallet-to-account/", views.tigo_wallet_to_account, name="tigo_wallet_to_account"),
+    path("account-to-wallet/", views.tigo_account_to_wallet, name="tigo_account_to_wallet"),
 ]
+
+
 

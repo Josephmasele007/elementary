@@ -333,3 +333,133 @@ class DeviceLocationHistoryView(APIView):
             'accuracy_m': e.accuracy_m
         } for e in events if e.location]
         return Response({'device': device.id, 'location_history': history})
+
+
+
+
+
+from django.views.decorators.csrf import csrf_exempt
+from django.http import HttpResponse, JsonResponse
+from .models import TigoTransaction
+from .utils import parse_xml, build_xml_response
+import requests
+
+
+@csrf_exempt
+def tigo_wallet_to_account(request):
+    if request.method == "POST":
+        data = {}
+        try:
+            xml_data = request.body.decode("utf-8")
+            data = parse_xml(xml_data)
+
+            txn_id = data.get("TXNID")
+            msisdn = data.get("MSISDN")
+            amount = data.get("AMOUNT")
+            reference = data.get("CUSTOMERREFERENCEID")
+            sender_name = data.get("SENDERNAME")
+
+            # Save in DB
+            tx = TigoTransaction.objects.create(
+                txn_type="W2A",
+                txn_id=txn_id,
+                msisdn=msisdn,
+                amount=amount,
+                sender_name=sender_name,
+                reference_id=reference,
+                result_code="error000",
+                result_desc="Transaction successful",
+                status="SUCCESS",
+            )
+
+            # Build XML Response
+            response_data = {
+                "TYPE": "SYNC_BILLPAY_RESPONSE",
+                "TXNID": txn_id,
+                "REFID": str(tx.id),
+                "RESULT": "TS",
+                "ERRORCODE": "error000",
+                "ERRORDESC": "Transaction successful",
+                "MSISDN": msisdn,
+                "FLAG": "Y",
+                "CONTENT": "Payment received successfully.",
+            }
+            response_xml = build_xml_response(response_data)
+            return HttpResponse(response_xml, content_type="text/xml")
+
+        except Exception as e:
+            response_data = {
+                "TYPE": "SYNC_BILLPAY_RESPONSE",
+                "TXNID": data.get("TXNID", ""),
+                "REFID": "",
+                "RESULT": "TF",
+                "ERRORCODE": "error100",
+                "ERRORDESC": str(e),
+                "FLAG": "N",
+                "CONTENT": "Internal Error.",
+            }
+            return HttpResponse(build_xml_response(response_data), content_type="text/xml")
+    return HttpResponse("Invalid Method", status=405)
+
+
+@csrf_exempt
+def tigo_account_to_wallet(request):
+    """
+    Sample trigger endpoint: Partner sends funds from account to customer wallet
+    """
+    if request.method == "POST":
+        data = request.POST
+        reference_id = data.get("reference_id")
+        msisdn = data.get("msisdn")
+        msisdn1 = data.get("receiver")
+        amount = data.get("amount")
+        pin = data.get("pin")
+        sender_name = data.get("sender_name")
+        brand_id = data.get("brand_id")
+
+        # Build request XML for Tigo API
+        xml_request = f"""
+        <COMMAND>
+            <TYPE>REQMFICI</TYPE>
+            <REFERENCEID>{reference_id}</REFERENCEID>
+            <MSISDN>{msisdn}</MSISDN>
+            <PIN>{pin}</PIN>
+            <MSISDN1>{msisdn1}</MSISDN1>
+            <AMOUNT>{amount}</AMOUNT>
+            <SENDERNAME>{sender_name}</SENDERNAME>
+            <BRAND_ID>{brand_id}</BRAND_ID>
+            <LANGUAGE1>en</LANGUAGE1>
+        </COMMAND>
+        """
+
+        # POST to Tigo Payment Gateway (replace with official URL)
+        tigo_url = "https://paymentgateway.tigo.co.tz/mficashin"
+        headers = {"Content-Type": "text/xml"}
+
+        try:
+            response = requests.post(tigo_url, data=xml_request, headers=headers, timeout=30)
+            resp_data = parse_xml(response.text)
+
+            # Save transaction
+            TigoTransaction.objects.create(
+                txn_type="A2W",
+                reference_id=reference_id,
+                msisdn=msisdn,
+                msisdn1=msisdn1,
+                amount=amount,
+                sender_name=sender_name,
+                brand_id=brand_id,
+                result_code=resp_data.get("TXNSTATUS"),
+                result_desc=resp_data.get("MESSAGE"),
+                status="SUCCESS" if resp_data.get("TXNSTATUS") in ["200", "0"] else "FAILED",
+            )
+
+            return JsonResponse({
+                "status": resp_data.get("TXNSTATUS"),
+                "message": resp_data.get("MESSAGE"),
+                "reference": reference_id,
+            })
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": str(e)}, status=500)
+
+    return JsonResponse({"error": "Only POST allowed"}, status=405)

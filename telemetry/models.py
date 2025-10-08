@@ -107,3 +107,33 @@ class DeviceConfig(models.Model):
 
     def __str__(self):
         return f"Config for {self.device.name}"
+
+
+
+
+
+import uuid
+
+class TigoTransaction(models.Model):
+    TRANSACTION_TYPES = [
+        ('W2A', 'Wallet to Account'),
+        ('A2W', 'Account to Wallet'),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    txn_type = models.CharField(max_length=3, choices=TRANSACTION_TYPES)
+    txn_id = models.CharField(max_length=50, blank=True, null=True)
+    reference_id = models.CharField(max_length=100, blank=True, null=True)
+    msisdn = models.CharField(max_length=15)
+    msisdn1 = models.CharField(max_length=15, blank=True, null=True)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    sender_name = models.CharField(max_length=100, blank=True, null=True)
+    brand_id = models.CharField(max_length=20, blank=True, null=True)
+    result_code = models.CharField(max_length=20, blank=True, null=True)
+    result_desc = models.TextField(blank=True, null=True)
+    status = models.CharField(max_length=20, default='PENDING')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.txn_type} | {self.txn_id or self.reference_id} | {self.status}"

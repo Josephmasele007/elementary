@@ -105,3 +105,28 @@ class GeofenceAdmin(LeafletGeoAdmin):
 class DeviceConfigAdmin(admin.ModelAdmin):
     list_display = ('device','updated_at')
     readonly_fields = ('updated_at',)
+
+
+
+
+
+from .models import TigoTransaction
+
+@admin.register(TigoTransaction)
+class TigoTransactionAdmin(admin.ModelAdmin):
+    list_display = (
+        'id', 'txn_type', 'txn_id', 'reference_id', 'msisdn', 'amount',
+        'status', 'result_code', 'created_at', 'updated_at'
+    )
+    list_filter = (
+        'txn_type', 'status', 'result_code', 'created_at'
+    )
+    search_fields = (
+        'txn_id', 'reference_id', 'msisdn', 'sender_name', 'brand_id'
+    )
+    readonly_fields = (
+        'id', 'created_at', 'updated_at'
+    )
+    ordering = ('-created_at',)
+    date_hierarchy = 'created_at'
+    list_per_page = 25

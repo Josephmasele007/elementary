@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "timestamp": "2025-10-08T16:20:49.463424Z",
+    "hostname": "data-scientist-HP-EliteBook-840-G3",
+    "user": "data-scientist",
+    "cwd": "/home/data-scientist/Fine/telemetry_platform"
+  },
+  "checks": {
+    "wireguard_installed": {
+      "installed": "/usr/bin/wg",
+      "wg_path": "/usr/bin/wg",
+      "error": null
+    },
+    "wg_interface": {
+      "active": true,
+      "output": null
+    },
+    "systemd_service": {
+      "service": "wg-quick@wg0.service",
+      "is_active": false,
+      "status_short": "inactive",
+      "status_full": "\u25cb wg-quick@wg0.service - WireGuard via wg-quick(8) for wg0\n     Loaded: loaded (/usr/lib/systemd/system/wg-quick@.service; disabled; preset: enabled)\n     Active: inactive (dead)\n       Docs: man:wg-quick(8)\n             man:wg(8)\n             https://www.wireguard.com/\n             https://www.wireguard.com/quickstart/\n             https://git.zx2c4.com/wireguard-tools/about/src/man/wg-quick.8\n             https://git.zx2c4.com/wireguard-tools/about/src/man/wg.8"
+    },
+    "public_ip": {
+      "consensus_ip": "197.186.9.177",
+      "all": {
+        "https://api64.ipify.org?format=text": "197.186.9.177",
+        "https://ifconfig.me/ip": "197.186.9.177",
+        "https://ipinfo.io/ip": "197.186.9.177"
+      }
+    },
+    "dns_leak": {
+      "cloudflare": {
+        "status": 200,
+        "text_len": 502,
+        "json": {
+          "Status": 0,
+          "TC": false,
+          "RD": true,
+          "RA": true,
+          "AD": true,
+          "CD": false,
+          "Question": [
+            {
+              "name": "example.com",
+              "type": 1
+            }
+          ],
+          "Answer": [
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.192.228.80"
+            },
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.215.0.138"
+            },
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.220.75.232"
+            },
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.192.228.84"
+            },
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.220.75.245"
+            },
+            {
+              "name": "example.com",
+              "type": 1,
+              "TTL": 90,
+              "data": "23.215.0.136"
+            }
+          ]
+        }
+      },
+      "google": {
+        "status": 200,
+        "text_len": 509,
+        "json": {
+          "Status": 0,
+          "TC": false,
+          "RD": true,
+          "RA": true,
+          "AD": true,
+          "CD": false,
+          "Question": [
+            {
+              "name": "example.com.",
+              "type": 1
+            }
+          ],
+          "Answer": [
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.215.0.138"
+            },
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.215.0.136"
+            },
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.192.228.80"
+            },
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.220.75.245"
+            },
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.192.228.84"
+            },
+            {
+              "name": "example.com.",
+              "type": 1,
+              "TTL": 12,
+              "data": "23.220.75.232"
+            }
+          ]
+        }
+      },
+      "quad9": {
+        "status": 400,
+        "text_len": 32,
+        "json": null
+      }
+    },
+    "routes": {
+      "ok": true,
+      "routes": [
+        "default via 192.168.1.1 dev wlp2s0 proto dhcp src 192.168.1.114 metric 600 ",
+        "172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown ",
+        "192.168.1.0/24 dev wlp2s0 proto kernel scope link src 192.168.1.114 metric 600"
+      ]
+    },
+    "ufw": {
+      "present": false,
+      "error": "ERROR: You need to be root to run this script"
+    },
+    "listening_ports": {
+      "ok": true,
+      "ss": [
+        "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess",
+        "udp   UNCONN 0      0      192.168.1.114:51139      0.0.0.0:*          ",
+        "udp   UNCONN 0      0            0.0.0.0:53289      0.0.0.0:*          ",
+        "udp   UNCONN 0      0        224.0.0.251:5353       0.0.0.0:*          ",
+        "udp   UNCONN 0      0        224.0.0.251:5353       0.0.0.0:*          ",
+        "udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*          ",
+        "udp   UNCONN 0      0      192.168.1.114:38779      0.0.0.0:*          ",
+        "udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*          ",
+        "udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*          ",
+        "udp   UNCONN 0      0               [::]:5353          [::]:*          ",
+        "udp   UNCONN 0      0               [::]:47692         [::]:*          ",
+        "tcp   LISTEN 0      511        127.0.0.1:4699       0.0.0.0:*          ",
+        "tcp   LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*          ",
+        "tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          ",
+        "tcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*          ",
+        "tcp   LISTEN 0      10         127.0.0.1:8000       0.0.0.0:*          ",
+        "tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*          ",
+        "tcp   LISTEN 0      4096       127.0.0.1:33473      0.0.0.0:*          ",
+        "tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          ",
+        "tcp   LISTEN 0      511        127.0.0.1:42135      0.0.0.0:*          ",
+        "tcp   LISTEN 0      511                *:15611            *:*          ",
+        "tcp   LISTEN 0      511            [::1]:6379          [::]:*          ",
+        "tcp   LISTEN 0      4096           [::1]:631           [::]:*"
+      ]
+    },
+    "auth_suspicious": {
+      "checked": true,
+      "suspicious_lines": [],
+      "count": 0
+    },
+    "test_http": {
+      "status": -1,
+      "text_snippet": null
+    },
+    "mtls": {
+      "skipped": true,
+      "reason": "no mtls test url provided"
+    }
+  },
+  "baseline_previous_ip": null,
+  "baseline_change": {
+    "changed": false
+  },
+  "summary": {
+    "wireguard_active": true,
+    "public_ip": "197.186.9.177",
+    "dns_leak_suspected": true
+  }
+}
