@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Device Configuration</h2>
+{% if config %}
+    <pre>{{ config.config_json|default:'{}'|safe }}</pre>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="config_json">Update Config (JSON):</label>
+            <textarea name="config_json" class="form-control" rows="6">{{ config.config_json|default:'{}' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+{% else %}
+    <p>No config found for this device.</p>
+{% endif %}
+<a href="{% url 'devices' %}" class="btn btn-link">Back to Devices</a>
+{% endblock %}

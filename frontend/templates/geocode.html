@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Geocode Address</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="address">Address:</label>
+        <input type="text" name="address" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Geocode</button>
+</form>
+{% if result %}
+    <h4>Result:</h4>
+    <ul>
+        <li>Latitude: {{ result.lat }}</li>
+        <li>Longitude: {{ result.lon }}</li>
+        <li>Display Name: {{ result.display_name }}</li>
+    </ul>
+{% endif %}
+<a href="{% url 'home' %}" class="btn btn-link">Back to Dashboard</a>
+{% endblock %}

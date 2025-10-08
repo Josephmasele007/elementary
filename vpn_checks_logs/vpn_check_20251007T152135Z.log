@@ -1,0 +1,13 @@
+2025-10-07 18:21:35,485 - INFO - Starting VPN professional checks...
+2025-10-07 18:21:35,491 - DEBUG - check_wireguard_installed -> code=0, out=/usr/bin/wg, err=
+2025-10-07 18:21:35,493 - DEBUG - wg show output:
+
+2025-10-07 18:21:37,841 - DEBUG - Public IP services results: {'https://api64.ipify.org?format=text': '197.186.9.177', 'https://ifconfig.me/ip': '197.186.9.177', 'https://ipinfo.io/ip': '197.186.9.177'}
+2025-10-07 18:21:38,952 - DEBUG - DNS leak results: {'cloudflare': {'status': 200, 'text_len': 502, 'json': {'Status': 0, 'TC': False, 'RD': True, 'RA': True, 'AD': True, 'CD': False, 'Question': [{'name': 'example.com', 'type': 1}], 'Answer': [{'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.192.228.80'}, {'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.215.0.138'}, {'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.220.75.232'}, {'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.192.228.84'}, {'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.215.0.136'}, {'name': 'example.com', 'type': 1, 'TTL': 87, 'data': '23.220.75.245'}]}}, 'google': {'status': 200, 'text_len': 515, 'json': {'Status': 0, 'TC': False, 'RD': True, 'RA': True, 'AD': True, 'CD': False, 'Question': [{'name': 'example.com.', 'type': 1}], 'Answer': [{'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.192.228.80'}, {'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.215.0.138'}, {'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.220.75.245'}, {'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.220.75.232'}, {'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.215.0.136'}, {'name': 'example.com.', 'type': 1, 'TTL': 202, 'data': '23.192.228.84'}]}}, 'quad9': {'status': 400, 'text_len': 32, 'json': None}}
+2025-10-07 18:21:40,682 - INFO - Saved report to vpn_professional_report.json
+2025-10-07 18:21:40,683 - INFO - === SUMMARY ===
+2025-10-07 18:21:40,683 - INFO - WireGuard active: True
+2025-10-07 18:21:40,684 - INFO - Public IP: 197.186.9.177
+2025-10-07 18:21:40,684 - INFO - DNS leak suspected: True
+2025-10-07 18:21:40,685 - INFO - Report file: /home/data-scientist/Fine/telemetry_platform/vpn_professional_report.json
+2025-10-07 18:21:40,685 - INFO - Log file: /home/data-scientist/Fine/telemetry_platform/vpn_checks_logs/vpn_check_20251007T152135Z.log

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Geofences</h2>
+<p><strong>Active Geofences:</strong> {{ geofence_count }}</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Geometry</th>
+            <th>Created</th>
+            <th>Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for geofence in geofences %}
+        <tr>
+            <td>{{ geofence.name }}</td>
+            <td>{{ geofence.geometry }}</td>
+            <td>{{ geofence.created_at }}</td>
+            <td>{{ geofence.updated_at }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">No geofences found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'home' %}" class="btn btn-link">Back to Dashboard</a>
+{% endblock %}

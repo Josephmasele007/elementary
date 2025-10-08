@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./telemetry_platform"
+    ]
+}

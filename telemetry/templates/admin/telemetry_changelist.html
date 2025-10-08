@@ -1,0 +1,28 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block content %}
+{{ block.super }}
+
+<h2>Telemetry Events Map</h2>
+<div id="telemetryMap" style="width:100%;height:500px;"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script>
+const map = L.map('telemetryMap').setView([0,0],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(map);
+
+{% for obj in cl.result_list %}
+    {% if obj.location %}
+        L.circleMarker([{{ obj.location.y }}, {{ obj.location.x }}],{
+            radius:5,
+            color:'blue',
+            fillColor:'cyan',
+            fillOpacity:0.6
+        }).addTo(map).bindPopup("{{ obj.device.name }} @ {{ obj.timestamp_utc }}");
+    {% endif %}
+{% endfor %}
+</script>
+{% endblock %}

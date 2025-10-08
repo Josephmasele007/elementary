@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome to the Telemetry Platform Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Devices</div>
+            <div class="card-body">
+                <h5 class="card-title">Manage your devices</h5>
+                <p class="card-text">View, add, and configure all your registered devices.</p>
+                <a href="{% url 'devices' %}" class="btn btn-light">Go to Devices</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Telemetry Events</div>
+            <div class="card-body">
+                <h5 class="card-title">Track device activity</h5>
+                <p class="card-text">Browse and export telemetry data from your devices.</p>
+                <a href="{% url 'events' %}" class="btn btn-light">View Events</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Geofences</div>
+            <div class="card-body">
+                <h5 class="card-title">Set up geofences</h5>
+                <p class="card-text">Create and manage geofences for location-based alerts.</p>
+                <a href="{% url 'geofences' %}" class="btn btn-light">Manage Geofences</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header">Geocode</div>
+            <div class="card-body">
+                <h5 class="card-title">Address Lookup</h5>
+                <p class="card-text">Convert addresses to coordinates and vice versa.</p>
+                <a href="{% url 'geocode' %}" class="btn btn-light">Geocode Address</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">Weather</div>
+            <div class="card-body">
+                <h5 class="card-title">Weather Lookup</h5>
+                <p class="card-text">Get current weather for any device location.</p>
+                <a href="{% url 'weather' %}" class="btn btn-light">Weather Lookup</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-dark mb-3">
+            <div class="card-header">POI Search</div>
+            <div class="card-body">
+                <h5 class="card-title">Nearby Places</h5>
+                <p class="card-text">Find points of interest near your devices.</p>
+                <a href="{% url 'poi' %}" class="btn btn-light">POI Search</a>
+            </div>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-md-12">
+        <h4>Quick Stats</h4>
+        <ul>
+            <li><strong>Total Devices:</strong> <!-- TODO: Insert device count here --></li>
+            <li><strong>Total Events:</strong> <!-- TODO: Insert event count here --></li>
+            <li><strong>Active Geofences:</strong> <!-- TODO: Insert geofence count here --></li>
+        </ul>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %}
+

@@ -1,0 +1,7 @@
+2025-10-07 18:33:22,824 - INFO - Starting enhanced VPN check...
+2025-10-07 18:33:34,788 - INFO - Saved JSON report to /home/data-scientist/Fine/telemetry_platform/vpn_enhanced_report_20251007T153322Z.json
+2025-10-07 18:33:34,788 - INFO - === QUICK SUMMARY ===
+2025-10-07 18:33:34,789 - INFO - WireGuard active: False
+2025-10-07 18:33:34,789 - INFO - Public IP: 197.186.9.177
+2025-10-07 18:33:34,789 - INFO - DNS servers: ['127.0.0.53']
+2025-10-07 18:33:34,790 - WARNING - DNSBL flag(s) detected: b.barracudacentral.org

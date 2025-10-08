@@ -1,0 +1,94 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block content %}
+{{ block.super }}
+
+<h2 style="margin-top:20px;">Device Dashboard</h2>
+
+<div style="display:flex; flex-wrap: wrap; gap:50px; margin-top:20px;">
+
+  <!-- Pie Chart: Event Distribution -->
+  <div style="flex:1 1 300px; min-width:250px; min-height:250px;">
+    <canvas id="eventsPieChart"></canvas>
+  </div>
+
+  <!-- Bar Chart: Movement -->
+  <div style="flex:1 1 400px; min-width:300px; min-height:250px;">
+    <canvas id="movementBarChart"></canvas>
+  </div>
+
+</div>
+
+<h3 style="margin-top:40px;">Device Locations Map</h3>
+<div id="deviceMap" style="width:100%; height:400px; margin-top:10px;"></div>
+
+<!-- External JS & CSS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script>
+// -------- Pie Chart --------
+const ctxPie = document.getElementById('eventsPieChart').getContext('2d');
+new Chart(ctxPie, {
+    type: 'pie',
+    data: {
+        labels: {{ device_labels|safe }},
+        datasets: [{
+            data: {{ device_counts|safe }},
+            backgroundColor: [
+                '#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40','#8AFF33'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false, // important for smaller size
+        plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { enabled: true }
+        }
+    }
+});
+
+// -------- Bar Chart --------
+const ctxBar = document.getElementById('movementBarChart').getContext('2d');
+new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+        labels: {{ device_labels|safe }},
+        datasets: [{
+            label: 'Movement (km)',
+            data: {{ movement_data|safe }},
+            backgroundColor: 'rgba(54,162,235,0.6)',
+            borderColor: 'rgba(54,162,235,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true },
+            x: { ticks: { autoSkip: false } }
+        }
+    }
+});
+
+// -------- Leaflet Map --------
+const map = L.map('deviceMap').setView([0, 0], 2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const points = {{ device_map_points|safe }};
+points.forEach(p => {
+    if(p.lat && p.lon){
+        L.marker([p.lat, p.lon]).addTo(map).bindPopup(p.name);
+    }
+});
+</script>
+
+{% endblock %}

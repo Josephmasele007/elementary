@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Device Analytics</h2>
+{% if analytics %}
+    <ul class="list-group">
+        <li class="list-group-item">Device ID: {{ analytics.device }}</li>
+        <li class="list-group-item">Event Count: {{ analytics.event_count }}</li>
+        <li class="list-group-item">Movement (km): {{ analytics.movement_km|floatformat:2 }}</li>
+    </ul>
+{% else %}
+    <p>No analytics data available.</p>
+{% endif %}
+<a href="{% url 'devices' %}" class="btn btn-link">Back to Devices</a>
+{% endblock %}

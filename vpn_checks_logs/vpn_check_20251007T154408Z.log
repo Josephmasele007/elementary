@@ -1,0 +1,4 @@
+2025-10-07 18:44:08,392 - INFO - Starting VPN professional checks...
+2025-10-07 18:44:08,394 - DEBUG - check_wireguard_installed -> code=0, out=/usr/bin/wg, err=
+2025-10-07 18:44:08,396 - INFO - WireGuard not active or wg command returned error.
+2025-10-07 18:44:38,500 - DEBUG - Public IP services results: {'https://api64.ipify.org?format=text': None, 'https://ifconfig.me/ip': None, 'https://ipinfo.io/ip': None}

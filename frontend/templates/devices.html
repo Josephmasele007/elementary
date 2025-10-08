@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Devices</h2>
+<p><strong>Total Devices:</strong> {{ device_count }}<br>
+<strong>Platforms:</strong> {{ platforms|join:', ' }}<br>
+<strong>Most Recent Activity:</strong> {{ last_seen|default:'N/A' }}</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Platform</th>
+            <th>Last Seen</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for device in devices %}
+        <tr>
+            <td>{{ device.name }}</td>
+            <td>{{ device.platform }}</td>
+            <td>{{ device.last_seen }}</td>
+            <td>
+                {% if device.last_location %}
+                    ({{ device.last_location.y }}, {{ device.last_location.x }})
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'device-detail' device.id %}" class="btn btn-primary btn-sm">Details</a>
+                <a href="{% url 'analytics' device.id %}" class="btn btn-info btn-sm">Analytics</a>
+                <a href="{% url 'device-config' device.id %}" class="btn btn-secondary btn-sm">Config</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">No devices found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'home' %}" class="btn btn-link">Back to Dashboard</a>
+{% endblock %}
